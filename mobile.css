@@ -1,0 +1,33 @@
+/* 휴대폰 맛보기 화면(mobile.js). 네 데모와 홈페이지가 같은 색·글꼴을 쓴다. PC 화면에는 영향 없음 */
+.m-page{display:none}
+@media (max-width:700px),(max-height:500px) and (pointer:coarse){
+html.m-on,html.m-on body{background:#cacfd4!important;color-scheme:light}
+html.m-on body{margin:0!important;padding:0!important;min-width:0}
+html.m-on body>*:not(.m-page){display:none!important}
+html.m-on .m-page{display:block}
+}
+.m-page,.m-page *{box-sizing:border-box}
+.m-page{max-width:560px;margin:0 auto;padding:0 20px 36px;color:#1d2429;font:17px/1.6 'IBM Plex Sans KR',-apple-system,'Apple SD Gothic Neo',sans-serif;word-break:keep-all;letter-spacing:normal}
+.m-top{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:#3f4a52}
+.m-top a{color:#1d2429;font-weight:700;text-decoration:none;line-height:56px}
+.m-page .m-h1{font-size:32px;font-weight:700;letter-spacing:-.04em;line-height:1.6;margin:14px 0 0;color:#1d2429}
+.m-lead{margin:8px 0 22px;color:#3f4a52}
+.m-card{background:#f3f5f7;border-radius:8px;padding:18px}
+.m-say{margin:0 0 14px;display:flex;align-items:baseline;gap:10px;line-height:1.4}
+.m-say b{font-size:34px;font-weight:700;letter-spacing:-.03em;color:#e8431f;white-space:nowrap;line-height:1.1}
+.m-say span{font-weight:500}
+.m-card svg{display:block;width:100%;height:auto;margin:4px 0}
+.m-ax{display:flex;justify-content:space-between;font-size:14px;color:#3f4a52}
+.m-key{margin:10px 0 0;font-size:14px;color:#3f4a52}.m-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 5px 0 0;background:#e8431f}.m-key i.g{background:#a3abb2}.m-key span{margin-right:12px;white-space:nowrap}
+.m-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.m-tabs button{display:flex;justify-content:space-between;align-items:center;min-height:52px;margin:0;padding:0 16px;border:0;border-radius:8px;background:#b4bcc3;color:#1d2429;font:500 16px/1.3 'IBM Plex Sans KR',-apple-system,'Apple SD Gothic Neo',sans-serif;text-align:left;cursor:pointer}
+.m-tabs button[aria-pressed="true"]{background:#1d2429;color:#fff}
+.m-tabs b{font-weight:700}
+.m-page .m-h2{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.6;margin:0 0 6px;color:#1d2429}
+.m-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #d9dee2}.m-h2+.m-row{border:0}
+.m-row b{font-weight:700;white-space:nowrap}.m-row b.d{font-weight:400;font-size:15px;color:#3f4a52}
+.m-foot{margin:18px 0 0;font-size:15px;color:#3f4a52}
+.m-bar{padding:7px 0;transition:opacity .25s}.m-bar.off{opacity:.38}
+.m-bar div{display:flex;justify-content:space-between;font-size:15px;line-height:1.5}.m-bar b{font-weight:700}
+.m-bar p{display:flex;height:10px;margin:3px 0 0}.m-bar p i{display:block;height:10px;background:#a3abb2}.m-bar p i:first-child{border-radius:3px 0 0 3px}.m-bar p i:last-child{border-radius:0 3px 3px 0}.m-bar p i:only-child{border-radius:3px}.m-bar p i.x{background:#e8431f;margin-left:2px}
+@media (prefers-reduced-motion:reduce){.m-bar{transition:none}}
