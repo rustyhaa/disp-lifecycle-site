@@ -111,7 +111,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 @media (max-width:1100px){.crit{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.crit{grid-template-columns:minmax(0,1fr)}}
 
-@media (max-width:560px){.brand{flex-wrap:wrap;row-gap:10px}.brand .nav{margin-left:0 !important;width:100%;overflow-x:auto}h1{white-space:nowrap}.top{align-items:flex-start}}
+@media (max-width:560px){.brand{flex-wrap:wrap;row-gap:10px;width:100%;min-width:0}.brand .nav{margin-left:0 !important;width:100%;overflow-x:auto}h1{white-space:nowrap}.top{align-items:flex-start}}
 </style>
 <style>
 .nav{display:flex;gap:2px;padding:3px;border-radius:10px;background:#E9ECF1}
@@ -288,8 +288,8 @@ function Walk({R, sel, setSel, P}) {
   return html`<section className="card sect">
     <div className="hh"><div><div className="ht">대표 상품 워크스루 · ${d.name}</div>
       <div className="hs">한 상품에 실제 경과와 정책을 겹쳐, 규칙이 언제 무엇을 바꾸는지 먼저 봅니다. 표나 전환표에서 상품을 고르면 바뀝니다.</div></div>
-      <div style=${{display:"flex",gap:8,alignItems:"center"}}>
-        <select value=${d.name} onChange=${e => setSel(e.target.value)} style=${{height:32,border:"1px solid #E7E9EE",borderRadius:9,padding:"0 10px",fontSize:13,background:"#fff"}} aria-label="상품 선택">${rows.map(x => html`<option key=${x.d.name} value=${x.d.name}>${x.d.name} · ${x.d.dkind || x.d.cat}${x.d.disp.length > 1 ? " · 재처분" : ""}</option>`)}</select>
+      <div style=${{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",minWidth:0}}>
+        <select value=${d.name} onChange=${e => setSel(e.target.value)} style=${{height:32,maxWidth:"100%",border:"1px solid #E7E9EE",borderRadius:9,padding:"0 10px",fontSize:13,background:"#fff"}} aria-label="상품 선택">${rows.map(x => html`<option key=${x.d.name} value=${x.d.name}>${x.d.name} · ${x.d.dkind || x.d.cat}${x.d.disp.length > 1 ? " · 재처분" : ""}</option>`)}</select>
         <a className="link" href=${"lifecycle.html#item=" + encodeURIComponent(d.name)}>생애주기 →</a></div></div>
     <div className="chartwrap"><svg viewBox=${`0 0 ${W} ${H}`} width="100%" style=${{display:"block"}}>
       <defs><pattern id="cz" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#94A3B8" strokeOpacity="0.35" strokeWidth="2"></line></pattern></defs>
